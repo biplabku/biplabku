@@ -62,7 +62,7 @@ pyarrow, arrow-rs, DuckDB and Polars, and flags any reader that disagrees with t
 ### Open source contributions
 
 - [pyrefly](https://github.com/pyrefly-org/pyrefly), Meta's Python type checker: handle unpacked tuples in
-  `except` clauses ([#5804](https://github.com/pyrefly-org/pyrefly/pull/5804), open).
+  `except` clauses ([#5804](https://github.com/pyrefly-org/pyrefly/pull/5804), landed).
 - [apalis](https://github.com/apalis-dev): a reconnect example
   ([apalis-redis#128](https://github.com/apalis-dev/apalis-redis/pull/128)) and a guide on surviving backend
   restarts ([website#30](https://github.com/apalis-dev/website/pull/30)).
