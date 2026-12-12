@@ -29,6 +29,24 @@ I've run it against 18 libraries in six languages, including Sidekiq, Celery, Bu
   [solid_queue#842](https://github.com/rails/solid_queue/issues/842),
   [agenda#1824](https://github.com/agenda/agenda/issues/1824).
 
+### Correctness of Parquet readers
+
+parquet-diff writes the same data with different encodings and page versions, reads it back with fastparquet,
+pyarrow, arrow-rs, DuckDB and Polars, and flags any reader that disagrees with the others. Some of what came out:
+
+- fastparquet returned wrong values, without an error, for several encodings. My fixes are merged:
+  INT64 `DELTA_BINARY_PACKED` in v2 pages, which also fixed wide bit widths crashing
+  ([#1003](https://github.com/dask/fastparquet/pull/1003)), nullable multi-page v2 data
+  ([#1005](https://github.com/dask/fastparquet/pull/1005)) and RLE booleans
+  ([#1006](https://github.com/dask/fastparquet/pull/1006)).
+- DuckDB wrote `DELTA_BINARY_PACKED` INT32 columns that other readers decoded as wrong values. I reported the
+  cross-reader results on [duckdb#27454](https://github.com/duckdb/duckdb/issues/27454), and DuckDB fixed it in
+  [#30106](https://github.com/duckdb/duckdb/pull/30106).
+  hyparquet added a matching reader fix ([#221](https://github.com/hyparam/hyparquet/pull/221)).
+- Reported with repros: [duckdb#29626](https://github.com/duckdb/duckdb/issues/29626),
+  [polars#31243](https://github.com/pola-rs/polars/issues/31243),
+  [parquet-java#4008](https://github.com/apache/parquet-java/issues/4008).
+
 ### Backend libraries (Rust)
 
 - [asyncq](https://github.com/biplabku/asyncq): background jobs with Redis and Postgres backends,
